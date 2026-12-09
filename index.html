@@ -42,12 +42,12 @@ button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="17" fill="#0d2a3d"/><rect x="2" y="2" width="60" height="30" rx="17" fill="#163d57"/><rect x="9" y="23" width="7" height="18" rx="2.5" fill="#a9daf7"/><rect x="17" y="17" width="8" height="30" rx="3" fill="#a9daf7"/><rect x="39" y="17" width="8" height="30" rx="3" fill="#a9daf7"/><rect x="48" y="23" width="7" height="18" rx="2.5" fill="#a9daf7"/><rect x="25" y="29.5" width="14" height="5" rx="2" fill="#fff"/><path d="M27 12h10M32 12v8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d2a3d"/><path d="M31.924999999999997 7.800000000000001 31.625 10.225Q31.6 10.35 31.5125 10.4375Q31.424999999999997 10.524999999999999 31.299999999999997 10.524999999999999H28.25Q28.2 10.524999999999999 28.1625 10.5625Q28.125 10.6 28.125 10.649999999999999L26.4 24.7Q26.375 24.825 26.2875 24.9125Q26.2 25.0 26.075 25.0H23.224999999999998Q23.099999999999998 25.0 23.025 24.9125Q22.95 24.825 22.974999999999998 24.7L24.7 10.649999999999999Q24.75 10.524999999999999 24.599999999999998 10.524999999999999H21.7Q21.424999999999997 10.524999999999999 21.424999999999997 10.225L21.724999999999998 7.800000000000001Q21.75 7.675000000000001 21.8375 7.5875Q21.924999999999997 7.5 22.049999999999997 7.5H31.674999999999997Q31.799999999999997 7.5 31.875 7.5875Q31.95 7.675000000000001 31.924999999999997 7.800000000000001Z" fill="#a9daf7"/><path d="M36.325 25.0H31.75Q31.625 25.0 31.55 24.9125Q31.475 24.825 31.5 24.7L33.575 7.800000000000001Q33.6 7.675000000000001 33.6875 7.5875Q33.775 7.5 33.9 7.5H37.95Q40.15 7.5 41.3625 8.4875Q42.575 9.475 42.575 11.424999999999999Q42.575 11.674999999999999 42.525 12.274999999999999Q42.225 14.725 40.425 15.875Q40.325 15.95 40.4 16.025Q41.85 17.175 41.85 19.3Q41.85 19.525 41.8 20.075Q41.55 22.45 40.037499999999994 23.725Q38.525 25.0 36.325 25.0ZM36.65 10.649999999999999 36.15 14.575Q36.15 14.7 36.25 14.7H37.125Q38.075 14.7 38.6125 14.024999999999999Q39.15 13.35 39.15 12.149999999999999Q39.15 11.35 38.7625 10.9375Q38.375 10.524999999999999 37.65 10.524999999999999H36.775Q36.65 10.524999999999999 36.65 10.649999999999999ZM38.45 19.65Q38.475 19.475 38.475 19.125Q38.475 18.25 38.1 17.75Q37.725 17.25 37.05 17.25H35.95Q35.85 17.25 35.8 17.375L35.275 21.825Q35.225 21.95 35.375 21.95H36.45Q37.25 21.95 37.775 21.35Q38.3 20.75 38.45 19.65Z" fill="#a9daf7"/><rect x="4" y="41.5" width="56" height="4" rx="2" fill="#fff"/><rect x="5.5" y="30" width="7.5" height="27" rx="2.4" fill="#2fa75a"/><rect x="15" y="33.5" width="6.5" height="20" rx="2.2" fill="#f28c28"/><rect x="42.5" y="33.5" width="6.5" height="20" rx="2.2" fill="#e04848"/><rect x="51" y="30" width="7.5" height="27" rx="2.4" fill="#3b7be0"/></symbol></svg>
 
 <style>
 .login{position:fixed;inset:0;z-index:30;background:radial-gradient(120% 70% at 50% 0%,#1d4a68 0%,var(--navy) 60%,#08202f 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));text-align:center;overflow:auto}
 .login[hidden]{display:none}
-.login>:first-child{margin-top:auto}.login>:last-child{margin-bottom:auto}
+.login>*{flex:none}.login>:first-child{margin-top:auto}.login>:last-child{margin-bottom:auto}
 .login svg.mark{width:104px;height:104px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.35));border-radius:28px;outline:1.5px solid rgba(169,218,247,.35);outline-offset:6px}
 .login h1{font-size:54px;font-style:italic;margin-top:22px;letter-spacing:.01em}
 .login .sub{margin:8px 0 26px;font-size:17px;color:#b9d7ea}
@@ -273,7 +273,8 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DEF_PEOPLE=['Ryan','Doug','Nate','Graham'];
-const COLORS=['var(--ryan)','var(--doug)','#2a9d8f','#8a5cd1','#d1497b','#b07d12','#4f7cac','#c0504d'];
+const COLORS=['#2f9e57','#ec8424','#d63c3c','#3473db','#8a5cd1','#d1497b','#2a9d8f','#b07d12'];
+const inkOn=c=>{const h=c.replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);return 0.2126*r+0.7152*g+0.0722*b>0.65?'#0d2a3d':'#fff'};
 const W=(name,sets,reps,ss)=>({id:uid(),k:'lift',name,sets,reps,ss});
 const T=(name,min=20)=>({id:uid(),k:'time',name,min});
 const K=()=>({id:uid(),k:'core',name:'Core'});
@@ -308,7 +309,7 @@ const arm={};
 /* ---------- helpers ---------- */
 const people=()=>prog.people&&prog.people.length?prog.people:DEF_PEOPLE;
 const col=n=>COLORS[Math.max(0,people().indexOf(n))%COLORS.length];
-const av=(n,c='')=>`<span class="av ${c}" style="background:${col(n)}">${esc(String(n||'?')[0].toUpperCase())}</span>`;
+const av=(n,c='')=>`<span class="av ${c}" style="background:${col(n)};color:${inkOn(col(n))}">${esc(String(n||'?')[0].toUpperCase())}</span>`;
 const workouts=()=>logs.filter(l=>!l.kind);
 const profileOf=n=>logs.find(l=>l.kind==='profile'&&l.who===n);
 function myProfile(create){let p=profileOf(who);if(!p&&create){p={id:'p-'+who,kind:'profile',who,t:0,maxes:{},usePlan:'crew',plan:null};logs.unshift(p)}return p}
