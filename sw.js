@@ -1,6 +1,6 @@
 // TurkBuilder offline support: keeps the app working with no signal in the gym.
 // Bump VERSION whenever you change the app files so phones pick up the new copy.
-const VERSION = 'tb-v2';
+const VERSION = 'tb-v3';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
